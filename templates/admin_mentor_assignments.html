@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Mentor–Child Assignments</h2>
+
+<div class="card shadow border-0">
+  <div class="card-body">
+
+    {% if mentors %}
+      {% for m in mentors %}
+        <h5 class="fw-bold mb-2">{{ m.name }} <span class="text-muted fw-normal">({{ m.expertise }})</span></h5>
+
+        {% set links = m.child_links %}
+        {% if links %}
+          <ul class="mb-3">
+            {% for link in links %}
+              <li>
+                {{ link.child.name }} – <span class="text-muted">{{ link.child.email }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-3">No children assigned yet.</p>
+        {% endif %}
+        <hr>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">No mentors found.</p>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-success text-center fw-bold mb-4">🎉 Certificate Generated Successfully!</h2>
+
+<div class="card shadow p-4 text-center">
+    <p class="mb-3">Your certificate is ready to download.</p>
+
+    <a href="{{ file }}" class="btn btn-primary btn-lg" download>
+        Download Certificate
+    </a>
+
+    <a href="/child_dashboard" class="btn btn-secondary btn-lg mt-3">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

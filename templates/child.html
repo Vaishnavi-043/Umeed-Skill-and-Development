@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary fw-bold mb-4">👦 Registered Children</h2>
+
+    {% if children %}
+        <table class="table table-bordered shadow-sm bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Assigned Mentor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in children %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.email }}</td>
+                    <td>
+                        {% set link = c.mentor_links|first %}
+                        {% if link %}
+                            {{ link.mentor.name }}
+                        {% else %}
+                            <span class="text-muted">No mentor assigned</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted">No children registered yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

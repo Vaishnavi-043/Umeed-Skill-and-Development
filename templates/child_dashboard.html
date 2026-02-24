@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🎨 DASHBOARD STYLES -->
+<style>
+  body{
+    background: linear-gradient(180deg,#fffaf0,#f0f9ff);
+  }
+
+  .dash-bg{
+    background-image:
+      radial-gradient(circle at 15% 20%, #e0f2fe 0%, transparent 25%),
+      radial-gradient(circle at 80% 30%, #fff7cd 0%, transparent 30%),
+      radial-gradient(circle at 50% 80%, #ffe4e6 0%, transparent 30%);
+    padding: 40px 0;
+  }
+
+  .dash-card{
+    border-radius:20px;
+    transition:all .3s ease;
+    background:linear-gradient(180deg,#ffffff,#f8fafc);
+  }
+
+  .dash-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 14px 30px rgba(0,0,0,.12);
+  }
+
+  .dash-icon{
+    font-size:34px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:10px;
+  }
+
+  .bg-journal{background:#e0f2fe}
+  .bg-skill{background:#dcfce7}
+  .bg-quiz{background:#fef9c3}
+  .bg-cert{background:#ede9fe}
+  .bg-celebrate{background:#fff1f2}
+  .bg-mentor{background:#ffe4e6}
+  .bg-status{background:#f3f4f6}
+  .bg-feedback{background:#ecfeff}
+
+</style>
+
+<div class="dash-bg">
+
+  <div class="container">
+
+    <!-- 🌟 HEADER -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">👋 Welcome to Your Dashboard</h2>
+      <p class="text-muted">
+        Learn • Express • Grow • Celebrate 🌈
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- 📝 Journal -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-journal">📝</div>
+          <h5 class="fw-bold">Daily Journal</h5>
+          <p class="text-muted">Write your thoughts and feelings.</p>
+          <a href="/journal" class="btn btn-primary rounded-pill">
+            Open Journal
+          </a>
+        </div>
+      </div>
+
+      <!-- 💻 Skills -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-skill">💻</div>
+          <h5 class="fw-bold">Skill Learning</h5>
+          <p class="text-muted">Learn new skills step by step.</p>
+          <a href="/skills" class="btn btn-success rounded-pill">
+            Start Learning
+          </a>
+        </div>
+      </div>
+
+      <!-- 🧠 Quiz -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-quiz">🧠</div>
+          <h5 class="fw-bold">Take Quiz</h5>
+          <p class="text-muted">Test what you’ve learned.</p>
+          <a href="/skills" class="btn btn-warning rounded-pill">
+            Take Quiz
+          </a>
+        </div>
+      </div>
+
+      <!-- 🎓 Certificates -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-cert">🎓</div>
+          <h5 class="fw-bold">Certificates</h5>
+          <p class="text-muted">View your achievements.</p>
+          <a href="/certificate_done" class="btn btn-primary rounded-pill">
+            View Certificates
+          </a>
+        </div>
+      </div>
+
+      <!-- 🎉 Celebrations -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-celebrate">🎉</div>
+          <h5 class="fw-bold">Celebrations</h5>
+          <p class="text-muted">Birthdays, festivals & wins.</p>
+          <a href="/celebration" class="btn btn-info rounded-pill">
+            View Celebrations
+          </a>
+        </div>
+      </div>
+
+      <!-- 🤝 Request Mentor -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-mentor">🤝</div>
+          <h5 class="fw-bold text-danger">Request Mentor</h5>
+          <p class="text-muted">Talk to a caring mentor.</p>
+          <a href="/request_session" class="btn btn-danger rounded-pill">
+            Request Session
+          </a>
+        </div>
+      </div>
+
+      <!-- 📌 My Requests -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-status">📌</div>
+          <h5 class="fw-bold">My Requests</h5>
+          <p class="text-muted">Check request status.</p>
+          <a href="{{ url_for('my_requests') }}"
+             class="btn btn-dark rounded-pill">
+            View Status
+          </a>
+        </div>
+      </div>
+
+      <!-- 💬 Mentor Feedback -->
+      <div class="col-md-4">
+        <div class="card dash-card p-4 text-center">
+          <div class="dash-icon bg-feedback">💬</div>
+          <h5 class="fw-bold">Mentor Feedback</h5>
+          <p class="text-muted">See mentor guidance.</p>
+          <a href="{{ url_for('child_feedback') }}"
+             class="btn btn-info rounded-pill">
+            View Feedback
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

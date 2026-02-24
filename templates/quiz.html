@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow p-4" style="max-width: 900px; margin:auto; border-radius:14px;">
+
+  <!-- Header similar to tutorial page -->
+  <h2 class="text-primary fw-bold mb-1">{{ skill.title }} – Quiz</h2>
+  <p class="text-muted mb-3">Answer the questions to test your understanding.</p>
+
+  <hr>
+
+  <form method="POST" action="{{ url_for('quiz_submit', skill_id=skill.id) }}">
+
+    {% for q in questions %}
+      <p class="fw-semibold mt-3">{{ loop.index }}. {{ q.question }}</p>
+
+      <div class="ms-3">
+        <label class="me-3">
+          <input type="radio" name="{{ q.id }}" value="A"> {{ q.option_a }}
+        </label>
+        <label class="me-3">
+          <input type="radio" name="{{ q.id }}" value="B"> {{ q.option_b }}
+        </label>
+        <label class="me-3">
+          <input type="radio" name="{{ q.id }}" value="C"> {{ q.option_c }}
+        </label>
+        <label class="me-3">
+          <input type="radio" name="{{ q.id }}" value="D"> {{ q.option_d }}
+        </label>
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary mt-4">Submit Quiz</button>
+  </form>
+
+  {# After submit, score is not None → show marks at bottom #}
+  {% if score is not none %}
+    <div class="alert alert-info mt-4 mb-0">
+      You scored <strong>{{ score }} / {{ total }}</strong>.
+      {% if result_id %}
+        <a href="{{ url_for('generate_certificate', result_id=result_id) }}"
+           class="btn btn-success btn-sm ms-2">
+          Download Certificate
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}

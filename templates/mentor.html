@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🎨 PAGE STYLES -->
+<style>
+  body {
+    background: linear-gradient(180deg, #fffaf0, #f0f9ff);
+  }
+
+  .mentor-bg {
+    background-image:
+      radial-gradient(circle at 10% 20%, #e0f2fe 0%, transparent 25%),
+      radial-gradient(circle at 80% 30%, #fff7cd 0%, transparent 30%),
+      radial-gradient(circle at 50% 80%, #ffe4e6 0%, transparent 30%);
+    padding: 50px 0;
+  }
+
+  .mentor-card {
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+  }
+
+  .mentor-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .mentor-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: -60px auto 10px;
+    background: linear-gradient(135deg, #93c5fd, #fcd34d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .mentor-email {
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+
+  .badge-skill {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="mentor-bg">
+
+  <div class="container">
+
+    <!-- 🧠 HEADER -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">
+        👨‍🏫 Meet Our Mentors
+      </h2>
+      <p class="text-muted">
+        Caring guides who support learning, emotions, and growth 🌱
+      </p>
+    </div>
+
+    <div class="row g-5 justify-content-center">
+
+      {% if mentors %}
+        {% for m in mentors %}
+          <div class="col-md-4">
+
+            <div class="card mentor-card border-0 text-center p-4">
+
+              <!-- Avatar -->
+              <div class="mentor-avatar">
+                {{ m.name[0] | upper }}
+              </div>
+
+              <!-- Mentor Info -->
+              <h5 class="fw-bold mt-3">
+                {{ m.name }}
+              </h5>
+
+              <span class="badge-skill">
+                {{ m.expertise }}
+              </span>
+
+              <p class="mentor-email mt-2">
+                📧 {{ m.email }}
+              </p>
+
+              <div class="mt-3 d-flex justify-content-center gap-2">
+                <a href="mailto:{{ m.email }}"
+                   class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                  💬 Contact
+                </a>
+
+                <a href="{{ url_for('request_session', mentor_id=m.id) }}"
+                  class="btn btn-success btn-sm rounded-pill px-3">
+                  🤝 Request Session</a>
+
+              </div>
+
+            </div>
+
+          </div>
+        {% endfor %}
+
+      {% else %}
+        <p class="text-center text-muted">
+          No mentors available yet 🌼
+        </p>
+      {% endif %}
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary fw-bold mb-4">📝 Journal</h2>
+
+    <!-- Journal Form Card -->
+    <div class="card shadow-lg border-0 mb-5">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Add New Entry</h5>
+
+            <form method="POST">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Mood</label>
+                        <select name="mood" class="form-select">
+                            <option>😊 Happy</option>
+                            <option>😢 Sad</option>
+                            <option>😡 Angry</option>
+                            <option>😌 Calm</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Note</label>
+                        <textarea name="note" class="form-control" rows="2" placeholder="Write your thoughts..."></textarea>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary px-4">Save Entry</button>
+            </form>
+        </div>
+    </div>
+
+    <h4 class="mt-5 mb-3">
+  📒 Previous Entries
+</h4>
+
+{% if entries %}
+  {% for j in entries %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-1">
+          <strong>{{ j.mood }}</strong>
+          <small class="text-muted">{{ j.date.strftime('%d-%m-%Y') }}</small>
+        </div>
+        <p class="mb-0">{{ j.note }}</p>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="text-muted">No journal entries yet.</p>
+{% endif %}
+
+</div>
+
+<style>
+.entry-card:hover {
+    transform: scale(1.01);
+    transition: 0.2s ease-in-out;
+}
+</style>
+
+{% endblock %}

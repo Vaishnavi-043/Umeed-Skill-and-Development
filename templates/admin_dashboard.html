@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary mb-4 fw-bold">Admin Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- Mentors -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3">
+            <h5 class="fw-bold">Mentors</h5>
+            <p class="text-muted">Manage all mentor accounts.</p>
+            <a href="{{ url_for('view_mentors') }}" class="btn btn-primary w-100">View Mentors</a>
+        </div>
+    </div>
+
+    <!-- Children -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3">
+            <h5 class="fw-bold">Children</h5>
+            <p class="text-muted">Manage children profiles.</p>
+            <a href="{{ url_for('view_children') }}" class="btn btn-primary w-100">View Children</a>
+        </div>
+    </div>
+
+    <!-- Celebration Events -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3">
+            <h5 class="fw-bold">Celebration Events</h5>
+            <p class="text-muted">Manage all celebration posts.</p>
+            <a href="{{ url_for('manage_celebrations') }}" class="btn btn-primary w-100">Manage Events</a>
+        </div>
+    </div>
+
+    <!-- Journal Entries -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3">
+            <h5 class="fw-bold">Journal Entries</h5>
+            <p class="text-muted">View children journals.</p>
+            <a href="{{ url_for('admin_journals') }}" class="btn btn-primary w-100">View Journals</a>
+        </div>
+    </div>
+
+    <!-- Quizzes -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3">
+            <h5 class="fw-bold">Quizzes</h5>
+            <p class="text-muted">Create & manage quizzes.</p>
+            <a href="{{ url_for('manage_quizzes') }}" class="btn btn-primary w-100">Manage Quizzes</a>
+        </div>
+    </div>
+
+    <!-- Certificates -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3">
+            <h5 class="fw-bold">Certificates</h5>
+            <p class="text-muted">Approve certificates earned by children.</p>
+            <a href="{{ url_for('view_certificates') }}" class="btn btn-primary w-100">View Certificates</a>
+        </div>
+    </div>
+
+    <!-- Mentor Session Requests -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3 bg-danger bg-opacity-10">
+            <h5 class="fw-bold text-danger">Mentor Session Requests</h5>
+            <p class="text-muted">Approve or reject child session requests.</p>
+            <a href="{{ url_for('session_requests') }}" class="btn btn-danger w-100">View Requests</a>
+        </div>
+    </div>
+
+    <!-- Add Mentor -->
+    <div class="col-md-4">
+        <div class="card shadow border-0 p-3 bg-success bg-opacity-10">
+            <h5 class="fw-bold text-success">Add Mentor</h5>
+            <p class="text-muted">Add new mentors to the system.</p>
+            <a href="{{ url_for('add_mentor') }}" class="btn btn-success w-100">Add Mentor</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+    <div class="card shadow border-0 p-3">
+         <h5 class="fw-bold">Mentor–Child Mapping</h5>
+        <p class="text-muted">View which children are assigned to each mentor.</p>
+        <a href="{{ url_for('mentor_assignments') }}" class="btn btn-primary w-100">View Mapping</a>
+    </div>
+    </div>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Mentor Session Requests</h2>
+
+<div class="card shadow border-0 p-3">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Child</th>
+          <th>Mentor</th>
+          <th>Reason</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in requests %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.child.name if r.child else 'Child' }}</td>
+          <td>{{ r.mentor.name if r.mentor else 'Mentor' }}</td>
+          <td style="max-width:260px;">
+            <span class="small">{{ r.reason }}</span>
+          </td>
+          <td>
+            {{ r.request_date.strftime('%d-%m-%Y') if r.request_date else '' }}
+          </td>
+          <td>
+            {% if r.status == 'Approved' %}
+              <span class="badge bg-success">Approved</span>
+            {% elif r.status == 'Rejected' %}
+              <span class="badge bg-danger">Rejected</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r.status == 'Pending' %}
+              <a href="{{ url_for('approve', req_id=r.id) }}"
+                 class="btn btn-sm btn-success me-1">
+                Approve
+              </a>
+              <a href="{{ url_for('reject', req_id=r.id) }}"
+                 class="btn btn-sm btn-outline-danger">
+                Reject
+              </a>
+            {% else %}
+              <span class="text-muted small">No action</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted">
+            No session requests yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

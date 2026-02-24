@@ -1,0 +1,176 @@
+:root{
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1e40af;
+
+    --muted: #6b7280;
+    --card-bg: #ffffff;
+    --danger: #dc2626;
+    --success: #16a34a;
+
+    --page-bg: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: var(--page-bg);
+    color: #111827;
+    margin: 0;
+    padding: 0;
+}
+
+/* --------------------------
+   NAVBAR
+---------------------------*/
+.navbar{
+    background: #fff !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary) !important;
+}
+
+.nav-link {
+    color: var(--muted) !important;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* LOGIN & LOGOUT BUTTONS */
+.btn-outline-primary {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* --------------------------
+   CARDS
+---------------------------*/
+.card{
+    border-radius: 12px !important;
+    border: none;
+    background: var(--card-bg);
+    transition: 0.2s ease;
+}
+
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    padding: 18px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.2s ease;
+}
+
+.dashboard-card:hover{
+    transform: translateY(-5px);
+}
+
+/* --------------------------
+   BUTTONS
+---------------------------*/
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border: none;
+    border-radius: 8px;
+}
+
+.btn-success {
+    background: var(--success);
+    border-radius: 8px;
+}
+
+/* --------------------------
+   FORMS (clean UI)
+---------------------------*/
+.form-control{
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* --------------------------
+   TABLES
+---------------------------*/
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+/* --------------------------
+   FOOTER
+---------------------------*/
+footer {
+    margin-top: 4rem;
+    padding: 2rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* --------------------------
+   ALERTS
+---------------------------*/
+.alert {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* --------------------------
+   MENTOR REQUEST FORM
+---------------------------*/
+.request-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 24px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --------------------------
+   CHILD DASHBOARD – mentor card
+---------------------------*/
+.mentor-card {
+    border-left: 5px solid var(--primary);
+    background: #f0f4ff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}

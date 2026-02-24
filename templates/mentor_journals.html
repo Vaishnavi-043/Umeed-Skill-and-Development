@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Children Journals</h2>
+
+{% if journals %}
+  <div class="list-group">
+    {% for j in journals %}
+    <div class="list-group-item">
+      <div class="d-flex justify-content-between">
+        <strong>{{ j.user.name if j.user else 'Child' }}</strong>
+        <small class="text-muted">{{ j.date.strftime('%d-%m-%Y') if j.date else '' }}</small>
+      </div>
+      <p class="mb-1 small text-muted">Mood: {{ j.mood }}</p>
+      <p class="mb-0">{{ j.note }}</p>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No journal entries available for your children.</p>
+{% endif %}
+
+{% endblock %}

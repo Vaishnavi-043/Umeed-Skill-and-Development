@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4 text-center">
+  Select a subject to start learning and take quizzes
+</h2>
+
+<div class="row g-4">
+
+  {# loop variable is named "skill" and we use the SAME name below #}
+  {% for skill in skills %}
+  <div class="col-md-4">
+    <div class="card shadow border-0 p-4 text-center">
+
+      <h4 class="fw-bold text-success mb-2">{{ skill.title }}</h4>
+      <p class="text-muted mb-3">{{ skill.summary }}</p>
+
+      <div class="d-flex justify-content-center gap-2">
+        <!-- Learn → tutorial page -->
+        <a href="{{ url_for('skill_learn', skill_id=skill.id) }}" class="btn btn-info">
+          Learn
+        </a>
+
+        <!-- Quiz → quiz page -->
+        <a href="{{ url_for('quiz', skill_id=skill.id) }}" class="btn btn-primary">
+          Quiz
+        </a>
+      </div>
+
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

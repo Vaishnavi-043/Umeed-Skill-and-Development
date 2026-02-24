@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<style>
+  .home-hero {
+    max-width: 1000px;
+    margin: 0 auto 2.5rem auto;
+    padding: 2.5rem 2.5rem 2rem 2.5rem;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 40%, #e0f2fe 100%);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .home-hero-left {
+    flex: 1 1 260px;
+  }
+
+  .home-hero-right {
+    flex: 1 1 240px;
+    text-align: center;
+  }
+
+  .home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .2rem .9rem;
+    border-radius: 999px;
+    background: rgba(37,99,235,.08);
+    font-size: .8rem;
+    font-weight: 500;
+    color: #2563eb;
+  }
+
+  .home-hero-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #1d4ed8;
+    margin-top: .9rem;
+  }
+
+  .home-hero-sub {
+    font-size: 1rem;
+    color: #4b5563;
+    margin: .6rem 0 1.4rem 0;
+  }
+
+  .home-hero-buttons .btn {
+    padding-inline: 1.4rem;
+  }
+
+  .home-hero-illustration {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #bfdbfe, #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    font-weight: 700;
+  }
+
+  .home-hero-illustration span {
+    font-size: 1rem;
+    display: block;
+    margin-top: .5rem;
+    font-weight: 500;
+  }
+
+  .home-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: .8rem;
+  }
+
+  .home-feature-card {
+    border-radius: 18px;
+    padding: 1.4rem 1.5rem;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+  }
+
+  .home-feature-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    color: #1d4ed8;
+    margin-bottom: .4rem;
+  }
+
+  .home-feature-title {
+    font-weight: 700;
+    margin-bottom: .3rem;
+  }
+
+  .home-feature-text {
+    font-size: .9rem;
+    color: #6b7280;
+  }
+
+  .home-step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #1d4ed8;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    margin-right: .5rem;
+  }
+
+  @media (max-width: 768px) {
+    .home-hero {
+      padding: 1.8rem 1.5rem 1.6rem 1.5rem;
+      text-align: left;
+    }
+    .home-hero-title {
+      font-size: 1.9rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="home-hero">
+  <!-- LEFT -->
+  <div class="home-hero-left">
+    <div class="home-pill">
+      <i class="bi bi-heart-fill"></i> Safe space for every child
+    </div>
+
+    <h1 class="home-hero-title">
+      Welcome to Umeed 🌸
+    </h1>
+
+    <p class="home-hero-sub">
+      A warm, child-friendly space to learn skills, share feelings,
+      and connect with caring mentors.
+    </p>
+
+    <div class="home-hero-buttons d-flex flex-wrap gap-2">
+      <a href="{{ url_for('skills') }}" class="btn btn-primary">
+        Explore Skills
+      </a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+        Login as Child / Mentor
+      </a>
+    </div>
+
+    <div class="mt-3" style="font-size:0.85rem; color:#6b7280;">
+      ⭐ Learn Maths, English, Computers & Life Skills ·  
+      ✨ Request mentor support ·  
+      💬 Write daily journals
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="home-hero-right">
+    <div class="home-hero-illustration">
+      💡
+      <span>Learn. Share. Grow.</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK FEATURES -->
+<div class="mt-4">
+  <div class="home-section-title">What can you do on Umeed?</div>
+  <div class="row g-3">
+    <div class="col-md-3 col-6">
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <i class="bi bi-journal-text"></i>
+        </div>
+        <div class="home-feature-title">Learn Skills</div>
+        <p class="home-feature-text mb-1">
+          Friendly lessons and quizzes for Maths, English, Computers, and Life Skills.
+        </p>
+        <a href="{{ url_for('skills') }}" class="small text-primary text-decoration-none">
+          Go to skills →
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <i class="bi bi-emoji-smile"></i>
+        </div>
+        <div class="home-feature-title">Write Journal</div>
+        <p class="home-feature-text mb-1">
+          Children can safely express their feelings and track their moods.
+        </p>
+        <a href="{{ url_for('view_journals') }}" class="small text-primary text-decoration-none">
+          Open journal →
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <i class="bi bi-people-heart"></i>
+        </div>
+        <div class="home-feature-title">Talk to Mentors</div>
+        <p class="home-feature-text mb-1">
+          Children can request sessions with trusted mentors for support.
+        </p>
+        <a href="{{ url_for('view_mentors') }}" class="small text-primary text-decoration-none">
+          Meet mentors →
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <i class="bi bi-stars"></i>
+        </div>
+        <div class="home-feature-title">Celebrate Achievements</div>
+        <p class="home-feature-text mb-1">
+          See stories, events and certificates that celebrate every small win.
+        </p>
+        <a href="{{ url_for('manage_celebrations') }}" class="small text-primary text-decoration-none">
+          View celebrations →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="mt-4">
+  <div class="home-section-title">How it works</div>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="home-feature-card">
+        <div>
+          <span class="home-step-badge">1</span>
+          <strong>Create account</strong>
+        </div>
+        <p class="home-feature-text mt-2 mb-0">
+          Child / mentor signs up securely. Admin verifies mentors for safety.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="home-feature-card">
+        <div>
+          <span class="home-step-badge">2</span>
+          <strong>Learn & Share</strong>
+        </div>
+        <p class="home-feature-text mt-2 mb-0">
+          Children explore skills, write journals, and request mentor sessions.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="home-feature-card">
+        <div>
+          <span class="home-step-badge">3</span>
+          <strong>Grow with Support</strong>
+        </div>
+        <p class="home-feature-text mt-2 mb-0">
+          Admin & mentors track progress, celebrate milestones, and provide guidance.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

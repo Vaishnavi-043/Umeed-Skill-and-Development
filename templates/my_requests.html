@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">My Mentor Session Requests</h2>
+
+{% if requests %}
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <table class="table table-striped align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Mentor</th>
+            <th>Reason</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in requests %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.mentor.name if r.mentor else '' }}</td>
+            <td style="max-width:260px;"><span class="small">{{ r.reason }}</span></td>
+            <td>{{ r.request_date.strftime('%d-%m-%Y') if r.request_date else '' }}</td>
+            <td>
+              {% if r.status == "Approved" %}
+                <span class="badge bg-success">Approved</span>
+              {% elif r.status == "Rejected" %}
+                <span class="badge bg-danger">Rejected</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <p class="text-muted">You have not requested any mentor sessions yet.</p>
+{% endif %}
+
+{% endblock %}

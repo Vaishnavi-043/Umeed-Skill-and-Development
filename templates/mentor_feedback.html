@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-3">Child Feedback</h2>
+
+<div class="mb-3">
+  <p class="mb-0"><strong>Child:</strong> {{ child.name }} ({{ child.email }})</p>
+  <p class="text-muted mb-0">
+    Mentor: {{ mentor.name }} – {{ mentor.expertise }}
+  </p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <!-- Feedback form -->
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold mb-3">Add Feedback</h5>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Rating (1 to 5)</label>
+          <select name="rating" class="form-select" required>
+            <option value="">Select rating</option>
+            {% for n in range(1, 6) %}
+              <option value="{{ n }}">{{ n }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Summary</label>
+          <input type="text" name="summary" class="form-control"
+                 placeholder="Short title (e.g. Good progress in math)" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Detailed Notes</label>
+          <textarea name="notes" rows="4" class="form-control"
+                    placeholder="Write detailed feedback about child's progress"
+                    required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <!-- Previous feedback -->
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold mb-3">Previous Feedback</h5>
+
+      {% if feedbacks %}
+        <div class="list-group list-group-flush">
+          {% for fb in feedbacks %}
+          <div class="list-group-item px-0">
+            <div class="d-flex justify-content-between">
+              <strong>{{ fb.summary }}</strong>
+              <span class="badge bg-info">Rating: {{ fb.rating }}</span>
+            </div>
+            <p class="mb-1 small">{{ fb.notes }}</p>
+            <small class="text-muted">
+              {{ fb.created_at.strftime('%d-%m-%Y %H:%M') }}
+            </small>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">No feedback given yet for this child.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

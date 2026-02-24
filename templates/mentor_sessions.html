@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Session Requests</h2>
+
+{% if requests %}
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <table class="table table-striped align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Child</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Requested On</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in requests %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.child.name if r.child else '' }}</td>
+            <td style="max-width:260px;"><span class="small">{{ r.reason }}</span></td>
+            <td>
+              {% if r.status == 'Approved' %}
+                <span class="badge bg-success">Approved</span>
+              {% elif r.status == 'Rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </td>
+            <td>{{ r.request_date.strftime('%d-%m-%Y') if r.request_date else '' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <p class="text-muted">No session requests yet.</p>
+{% endif %}
+
+{% endblock %}

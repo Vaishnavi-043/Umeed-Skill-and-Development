@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold text-center mb-4">📘 My Feedback</h2>
+
+<div class="container">
+
+    {% if feedback %}
+        {% for f in feedback %}
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5 class="fw-bold text-success">
+                    {{ f.mentor.name if f.mentor else "Mentor" }}
+                </h5>
+
+                <p><strong>Progress / Summary:</strong> {{ f.summary }}</p>
+
+                {% if f.notes %}
+                <p><strong>Detailed Notes:</strong> {{ f.notes }}</p>
+                {% endif %}
+
+                <p class="mb-1">
+                    <strong>Rating:</strong>
+                    {% if f.rating %}
+                        {{ f.rating }} / 5
+                    {% else %}
+                        Not rated
+                    {% endif %}
+                </p>
+
+                <p class="text-muted small mb-0">
+                    {{ f.created_at.strftime('%d-%m-%Y') if f.created_at else '' }}
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info text-center">
+            No feedback has been provided yet.
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

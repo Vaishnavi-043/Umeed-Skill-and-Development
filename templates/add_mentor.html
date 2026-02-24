@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Add New Mentor</h2>
+
+<div class="card shadow p-4 border-0" style="max-width: 600px; margin:auto;">
+
+  <form method="POST" action="{{ url_for('add_mentor') }}">
+
+      <label class="fw-bold mt-2">Mentor Name:</label>
+      <input type="text" name="name" class="form-control" required>
+
+      <label class="fw-bold mt-3">Expertise:</label>
+      <input type="text" name="expertise" class="form-control" required>
+
+      <label class="fw-bold mt-3">Email:</label>
+      <input type="email" name="email" class="form-control" required>
+
+      <label class="fw-bold mt-3">Password:</label>
+      <input type="password" name="password" class="form-control" required>
+
+      <button type="submit" class="btn btn-primary w-100 mt-4">Add Mentor</button>
+  </form>
+
+</div>
+
+{% endblock %}

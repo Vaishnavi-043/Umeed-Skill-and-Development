@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Children Certificates / Quiz Results</h2>
+
+{% if results %}
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <table class="table table-striped align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Child</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Date</th>
+            <th>Certificate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in results %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.user_id }}</td>
+            <td>{{ r.skill_id }}</td>
+            <td>{{ r.score }}</td>
+            <td>{{ r.date_taken.strftime('%d-%m-%Y') if r.date_taken else '' }}</td>
+            <td>
+              {% if r.certificate_url %}
+                <a href="{{ r.certificate_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                  View
+                </a>
+              {% else %}
+                <span class="text-muted small">Not generated</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <p class="text-muted">No quiz results / certificates yet for your children.</p>
+{% endif %}
+
+{% endblock %}

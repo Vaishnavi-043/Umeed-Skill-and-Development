@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5 p-4 shadow-lg bg-white rounded">
+
+    <h2 class="fw-bold text-primary">{{ skill.title }}</h2>
+    <p class="lead text-muted">{{ skill.summary }}</p>
+    <hr>
+
+    <h5 class="fw-bold mb-3">📘 Learn this skill</h5>
+    <p class="text-muted">After learning the concept, you can attempt the quiz.</p>
+
+    <a href="/quiz/{{ skill.id }}" class="btn btn-success btn-lg mt-3">Start Quiz</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Child Progress – Mentor Feedback</h2>
+
+<div class="card shadow border-0">
+  <div class="card-body p-0">
+    <table class="table table-striped align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Child</th>
+          <th>Mentor</th>
+          <th>Rating</th>
+          <th>Summary</th>
+          <th>Notes</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in feedbacks %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ fb.child.name if fb.child else '' }}</td>
+          <td>
+            {{ fb.mentor.name if fb.mentor else '' }}
+            <small class="text-muted d-block">
+              {{ fb.mentor.expertise if fb.mentor else '' }}
+            </small>
+          </td>
+          <td><span class="badge bg-info">{{ fb.rating }}</span></td>
+          <td>{{ fb.summary }}</td>
+          <td style="max-width: 260px;">
+            <span class="small">{{ fb.notes }}</span>
+          </td>
+          <td>{{ fb.created_at.strftime('%d-%m-%Y') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted">
+            No feedback submitted yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Request Mentor Session</h2>
+
+<div class="card shadow p-4 border-0" style="max-width: 600px; margin:auto;">
+    
+    <form method="POST" action="/request_session">
+
+        <!-- Select Mentor -->
+        <label class="fw-bold">Select Mentor:</label>
+        <select name="mentor_id" class="form-control mb-3" required>
+            <option value="">-- Select Mentor --</option>
+
+            {% for mentor in mentors %}
+            <option value="{{ mentor.id }}">{{ mentor.name }} ({{ mentor.expertise }})</option>
+            {% endfor %}
+        </select>
+
+        <!-- Reason for session -->
+        <label class="fw-bold">Why do you want this session?</label>
+        <textarea name="reason" class="form-control mb-3" rows="4" required
+            placeholder="Describe your problem or support needed..."></textarea>
+
+        <button type="submit" class="btn btn-danger w-100">Submit Request</button>
+
+    </form>
+</div>
+
+{% endblock %}

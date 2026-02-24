@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Mentor Dashboard</h2>
+
+<div class="row g-4">
+
+  <!-- Assigned Children -->
+  <div class="col-md-4">
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold">Assigned Children</h5>
+      <p class="text-muted">View students assigned by admin.</p>
+      <a href="{{ url_for('mentor_children') }}" class="btn btn-primary w-100">View Children</a>
+    </div>
+  </div>
+
+  <!-- Session Schedule -->
+  <div class="col-md-4">
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold">Session Schedule</h5>
+      <p class="text-muted">View your counseling session requests.</p>
+      <a href="{{ url_for('mentor_sessions') }}" class="btn btn-info w-100">View Sessions</a>
+    </div>
+  </div>
+
+  <!-- Journal Entries -->
+  <div class="col-md-4">
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold">Journal Entries</h5>
+      <p class="text-muted">Read journals from your assigned children.</p>
+      <a href="{{ url_for('mentor_journals') }}" class="btn btn-primary w-100">View Journals</a>
+    </div>
+  </div>
+
+  <!-- Certificates -->
+  <div class="col-md-4">
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold">Certificates</h5>
+      <p class="text-muted">Review certificates earned by your children.</p>
+      <a href="{{ url_for('mentor_certificates') }}" class="btn btn-primary w-100">Check Certificates</a>
+    </div>
+  </div>
+
+  <!-- Celebrations -->
+  <div class="col-md-4">
+    <div class="card shadow border-0 p-3">
+      <h5 class="fw-bold">Celebrations</h5>
+      <p class="text-muted">View upcoming events and celebrations.</p>
+      <a href="{{ url_for('mentor_celebrations') }}" class="btn btn-primary w-100">View Events</a>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
